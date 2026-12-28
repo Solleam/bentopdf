@@ -1,12 +1,9 @@
-# BentoPDF Robots.txt
-# https://www.bentopdf.com
+# BentoPDF Robots.txt (self-hosted on Solleam)
+# Keep crawling allowed so search engines can read noindex headers/meta
 
 # Allow all crawlers
 User-agent: *
 Allow: /
-
-# Sitemap location
-Sitemap: https://www.bentopdf.com/sitemap.xml
 
 # Disallow internal/system paths
 Disallow: /api/

@@ -3,6 +3,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isIndexingBlocked } from './indexing-policy.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -154,6 +155,7 @@ export function buildSecurityHeaders(env = process.env) {
     '/*',
     `  Content-Security-Policy: ${csp}`,
     ...COMMON_HEADERS.map(([name, value]) => `  ${name}: ${value}`),
+    ...(isIndexingBlocked() ? ['  X-Robots-Tag: noindex, follow'] : []),
     '',
     ...['/docs', '/docs/*'].flatMap((docsPath) => [
       docsPath,

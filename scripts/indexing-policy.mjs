@@ -19,5 +19,6 @@ export function canonicalBasePath() {
 }
 
 export function isIndexingBlocked() {
-  return !isOfficialSiteUrl() && process.env.ALLOW_INDEXING !== 'true';
+  // Keep self-hosted Solleam deployment out of search indexes regardless of dashboard env vars
+  return !isOfficialSiteUrl();
 }
