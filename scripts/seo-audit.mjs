@@ -168,7 +168,7 @@ function auditHtml(file, knownSlugs) {
     html,
     /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/g
   );
-  if (canonicals.length === 0) {
+  if (!isIndexingBlocked() && canonicals.length === 0) {
     fail('canonical', `${file.rel}: missing <link rel="canonical">`);
   } else if (canonicals.length > 1) {
     fail(
@@ -410,7 +410,9 @@ function main() {
       .map((f) => f.rel.replace(/\.html$/, ''))
   );
   for (const file of files) auditHtml(file, knownSlugs);
-  auditSitemap();
+  if (!isIndexingBlocked()) {
+    auditSitemap();
+  }
 
   const total = failures.length + warnings.length;
   if (total === 0) {

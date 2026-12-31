@@ -155,7 +155,7 @@ export function buildSecurityHeaders(env = process.env) {
     '/*',
     `  Content-Security-Policy: ${csp}`,
     ...COMMON_HEADERS.map(([name, value]) => `  ${name}: ${value}`),
-    ...(isIndexingBlocked() ? ['  X-Robots-Tag: noindex, follow'] : []),
+    ...(isIndexingBlocked() ? ['  X-Robots-Tag: noindex, nofollow'] : []),
     '',
     ...['/docs', '/docs/*'].flatMap((docsPath) => [
       docsPath,
