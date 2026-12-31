@@ -168,8 +168,10 @@ function auditHtml(file, knownSlugs) {
     html,
     /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/g
   );
-  if (!isIndexingBlocked() && canonicals.length === 0) {
-    fail('canonical', `${file.rel}: missing <link rel="canonical">`);
+  if (canonicals.length === 0) {
+    if (!isIndexingBlocked()) {
+      fail('canonical', `${file.rel}: missing <link rel="canonical">`);
+    }
   } else if (canonicals.length > 1) {
     fail(
       'canonical',
