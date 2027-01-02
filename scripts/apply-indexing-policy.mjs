@@ -27,7 +27,7 @@ if (!isIndexingBlocked()) {
       : html.replace(/<\/head>/i, `  ${NOINDEX_META}\n  </head>`);
     // Strip canonical and hreflang tags so search engines don't get conflicting signals on noindex pages
     next = next.replace(/\s*<link\s+rel=["']canonical["'][^>]*>/gi, '');
-    next = next.replace(/\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, '');
+    next = next.replace(/\s*<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>/gi, '');
     if (next !== html) {
       fs.writeFileSync(file, next);
       updated++;
